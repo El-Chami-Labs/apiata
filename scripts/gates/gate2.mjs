@@ -35,13 +35,9 @@ function haupt() {
     console.log("\n==> [Sperrklinke] scripts/sperrklinke.mjs (bau/altbestand.json)");
     try {
       const pruefung = pruefeSperrklinke({
-        prettier: 0,
-        eslint: 0,
-        typen: 0,
         knip: 0,
         jscpd: 0,
         npmAudit: 0,
-        gitleaks: 0,
       });
       for (const hinweis of pruefung.absenkHinweise) {
         console.log(hinweis);

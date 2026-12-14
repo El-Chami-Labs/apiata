@@ -1,4 +1,5 @@
 import { fuehreBefehlAus, schreibeBeleg } from "../beleg.mjs";
+import { pruefeSperrklinke } from "../sperrklinke.mjs";
 
 const ZEITGRENZE_SEKUNDEN = 180;
 
@@ -38,6 +39,30 @@ function haupt() {
       fehlgeschlagen = true;
       break;
     }
+  }
+
+  if (!fehlgeschlagen) {
+    const sperrStart = Date.now();
+    const sperr = pruefeSperrklinke({
+      prettier: 0,
+      eslint: 0,
+      typen: 0,
+      gitleaks: 0,
+    });
+    if (!sperr.ok) {
+      for (const verletzung of sperr.verletzungen) {
+        console.error(verletzung);
+      }
+      fehlgeschlagen = true;
+      warnungenGesamt += sperr.verletzungen.length;
+    }
+    schritte.push({
+      name: "Sperrklinke (Gate 1)",
+      befehl: "node scripts/sperrklinke.mjs --check",
+      status: sperr.ok ? "gruen" : "rot",
+      warnungen: sperr.verletzungen.length,
+      dauerMs: Date.now() - sperrStart,
+    });
   }
 
   const dauerSekunden = (Date.now() - start) / 1000;

@@ -334,6 +334,12 @@ async function haupt() {
   }
 
   const dauerSekunden = (Date.now() - start) / 1000;
+  if (dauerSekunden >= 900) {
+    fehlgeschlagen = true;
+    console.error(
+      `FEHLER [gate3]: Zeitgrenze von 900s überschritten (${dauerSekunden.toFixed(2)}s).`,
+    );
+  }
   const status = fehlgeschlagen ? "rot" : "gruen";
   schreibeBeleg({
     gate: "gate3",

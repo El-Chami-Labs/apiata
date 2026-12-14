@@ -89,7 +89,9 @@ test.describe("Kernwege des Projekt-Fundaments", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("APIATA");
   });
 
-  test("Kein horizontaler Überlauf auf Desktop und Handy", async ({ page }) => {
+  test("Kein horizontaler Überlauf und funktionierender Skip-Link auf Desktop und Handy", async ({
+    page,
+  }) => {
     for (const route of PFLICHT_ROUTEN) {
       await page.goto(route);
       const ueberlauf = await page.evaluate(() => ({
@@ -99,6 +101,10 @@ test.describe("Kernwege des Projekt-Fundaments", () => {
       expect(ueberlauf.scrollBreite, `Horizontaler Überlauf auf ${route}`).toBeLessThanOrEqual(
         ueberlauf.fensterBreite,
       );
+
+      const skipLink = page.locator("a.skip-link");
+      await expect(skipLink).toHaveAttribute("href", "#inhalt");
+      await expect(page.locator("#inhalt")).toBeVisible();
     }
   });
 });

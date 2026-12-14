@@ -99,4 +99,17 @@ describe("Sicherheitsregeln (nie in Quarantäne)", () => {
       expect(headersDatei).toContain(`${headerName}: ${SICHERHEITS_HEADER[headerName]}`);
     }
   });
+
+  it('9. Datei-Upload-Eingaben (type="file") sind im Quellcode (src/) gesperrt', () => {
+    const srcOrdner = resolve(process.cwd(), "src");
+    const dateien = sammleDateien(srcOrdner);
+    expect(dateien.length).toBeGreaterThan(0);
+
+    for (const datei of dateien) {
+      const inhalt = readFileSync(datei, "utf8");
+      expect(inhalt, `Verbotenes Datei-Upload-Feld in ${datei}`).not.toMatch(
+        /type\s*=\s*["']file["']/i,
+      );
+    }
+  });
 });

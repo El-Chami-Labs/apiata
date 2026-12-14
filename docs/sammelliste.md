@@ -39,3 +39,11 @@ Alles, was nicht in den laufenden Lauf (≤ 8 Punkte) passt oder als `hinweis` a
 - [ ] **[SL-07] Spätere Erweiterungen nach MVP-Start** (Bereich: projektübergreifend | Priorität: Niedrig)
   - **Nutzen:** Umfasst die in `docs/ANFORDERUNGEN.md` unter „Später“ genannten Ausbaustufen (Mitgliederbereich/Login, Praxisbeispiele/Blog, EU-Terminbuchung, Newsletter-Automation).
   - **Akzeptanzgrenze:** Wird erst nach abgeschlossenem MVP-Start in einzelne Läufe (≤ 8 Punkte) zerlegt.
+
+- [ ] **[SL-08] `package-lock.json` erzeugen und einchecken (`npm ci`)** (Bereich: `package.json`, `.github/` | Priorität: Mittel)
+  - **Nutzen:** Sichert deterministische Installationsbäume über `npm ci` lokal und in GitHub Actions statt `npm install`.
+  - **Akzeptanzgrenze:** `package-lock.json` ist eingecheckt; alle CI-Jobs laufen erfolgreich mit `npm ci` bei 0 Audit-Funden.
+
+- [ ] **[SL-09] Gemeinsame Hilfsfunktionen für Sperr-Skripte & Zusatz-Muster** (Bereich: `scripts/sperren/` | Priorität: Niedrig)
+  - **Nutzen:** Bündelt doppelt genutzte Parser-Funktionen (`zerlegeInTeilbefehle`, `tokenisiere`, `leseBefehlAusStdin`) an einer Stelle und ergänzt `sudo`- sowie `gh -R ... pr merge`-Prüfungen in `git-sperre.mjs`.
+  - **Akzeptanzgrenze:** Keine doppelte Hilfslogik mehr unter `scripts/sperren/`; Unit-Tests decken `sudo git push origin main` und `gh -R owner/repo pr merge` rot ab.
