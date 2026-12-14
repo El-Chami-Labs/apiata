@@ -8,11 +8,9 @@ interface Props {
 
 const { titel, beschreibung } = Astro.props;
 const pfad = Astro.url.pathname;
-const navEintraege = [
-  { href: "/", label: "Startseite" },
-  { href: "/impressum", label: "Impressum" },
-  { href: "/datenschutz", label: "Datenschutz" },
-];
+const startAktiv = pfad === "/" ? "page" : undefined;
+const impressumAktiv = pfad === "/impressum" ? "page" : undefined;
+const datenschutzAktiv = pfad === "/datenschutz" ? "page" : undefined;
 ---
 
 <!doctype html>
@@ -24,21 +22,25 @@ const navEintraege = [
     <title>{titel} – APIATA</title>
   </head>
   <body>
-    <a class="skip-link" href="#inhalt">Zum Hauptinhalt springen</a>
+    <a class="skip-link" href="#inhalt">
+      Zum Hauptinhalt springen
+    </a>
     <header class="seiten-kopf">
       <div class="seiten-kopf-innen">
-        <a class="marke" href="/">APIATA</a>
+        <a class="marke" href="/">
+          APIATA
+        </a>
         <nav aria-label="Hauptnavigation">
           <ul class="hauptnav-liste">
-            {
-              navEintraege.map((eintrag) => (
-                <li>
-                  <a href={eintrag.href} aria-current={pfad === eintrag.href ? "page" : undefined}>
-                    {eintrag.label}
-                  </a>
-                </li>
-              ))
-            }
+            <li>
+              <a href="/" aria-current={startAktiv}>Startseite</a>
+            </li>
+            <li>
+              <a href="/impressum" aria-current={impressumAktiv}>Impressum</a>
+            </li>
+            <li>
+              <a href="/datenschutz" aria-current={datenschutzAktiv}>Datenschutz</a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -50,8 +52,12 @@ const navEintraege = [
       <div class="seiten-fuss-innen">
         <p>APIATA – Projekt-Fundament (kein Tracking, keine Drittanbieter-Skripte)</p>
         <ul class="fuss-liste">
-          <li><a href="/impressum">Impressum</a></li>
-          <li><a href="/datenschutz">Datenschutz</a></li>
+          <li>
+            <a href="/impressum">Impressum</a>
+          </li>
+          <li>
+            <a href="/datenschutz">Datenschutz</a>
+          </li>
         </ul>
       </div>
     </footer>
