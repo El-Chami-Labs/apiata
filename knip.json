@@ -1,0 +1,12 @@
+{
+  "entry": [
+    "src/pages/**/*.astro",
+    "src/layouts/**/*.astro",
+    "src/*/index.ts",
+    "scripts/**/*.mjs",
+    "tests/**/*.ts"
+  ],
+  "project": ["src/**/*.{ts,astro}", "scripts/**/*.mjs", "tests/**/*.ts"],
+  "ignore": ["dist/**", ".astro/**", "reports/**", ".stryker-tmp/**"],
+  "ignoreDependencies": ["@astrojs/check", "@stryker-mutator/vitest-runner", "lighthouse"]
+}

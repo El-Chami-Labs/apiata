@@ -1,0 +1,12 @@
+{
+  "stand": "2026-12-14",
+  "werkzeugGrenzen": {
+    "prettier": 0,
+    "eslint": 0,
+    "typen": 0,
+    "knip": 0,
+    "jscpd": 0,
+    "npmAudit": 0,
+    "gitleaks": 0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Write(.env)",
+      "Write(.env.*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin master*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git merge*)",
+      "Bash(git tag *)",
+      "Bash(gh pr merge*)",
+      "Bash(rm -rf /*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/sperren/git-sperre.mjs"
+          },
+          {
+            "type": "command",
+            "command": "node scripts/sperren/befehl-sperre.mjs"
+          },
+          {
+            "type": "command",
+            "command": "node scripts/sperren/geheimnis-hook.mjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/sperren/stop-gate1.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}

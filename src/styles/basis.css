@@ -1,0 +1,202 @@
+:root {
+  --farbe-hintergrund: #ffffff;
+  --farbe-flaeche: #f8fafc;
+  --farbe-text: #111827;
+  --farbe-text-ruhig: #374151;
+  --farbe-akzent: #0f4c81;
+  --farbe-akzent-hover: #0a355c;
+  --farbe-rahmen: #cbd5e1;
+  --abstand-seite: 1.25rem;
+  --breite-max: 52rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+  color: var(--farbe-text);
+  background-color: var(--farbe-hintergrund);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--farbe-akzent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--farbe-akzent-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--farbe-akzent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--farbe-akzent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.seiten-kopf {
+  border-bottom: 1px solid var(--farbe-rahmen);
+  background-color: var(--farbe-flaeche);
+}
+
+.seiten-kopf-innen,
+.seiten-inhalt,
+.seiten-fuss-innen {
+  width: 100%;
+  max-width: var(--breite-max);
+  margin: 0 auto;
+  padding: 1rem var(--abstand-seite);
+}
+
+.seiten-kopf-innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.marke {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--farbe-text);
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+.hauptnav-liste,
+.fuss-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.hauptnav-liste a,
+.fuss-liste a {
+  display: inline-block;
+  padding: 0.5rem 0.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hauptnav-liste a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  font-weight: 700;
+}
+
+.seiten-inhalt {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  margin: 2rem 0 0.75rem;
+}
+
+p,
+li {
+  max-width: 65ch;
+}
+
+.hinweis-kasten {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--farbe-flaeche);
+  border: 1px solid var(--farbe-rahmen);
+  border-left: 4px solid var(--farbe-akzent);
+  border-radius: 0.25rem;
+}
+
+.hinweis-kasten p:last-child {
+  margin-bottom: 0;
+}
+
+.bereich-liste {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bereich-karte {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--farbe-rahmen);
+  border-radius: 0.25rem;
+  background-color: var(--farbe-flaeche);
+}
+
+.bereich-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.bereich-status {
+  font-size: 0.875rem;
+  color: var(--farbe-text-ruhig);
+}
+
+.seiten-fuss {
+  border-top: 1px solid var(--farbe-rahmen);
+  background-color: var(--farbe-flaeche);
+  color: var(--farbe-text-ruhig);
+  font-size: 0.9375rem;
+}
+
+.seiten-fuss-innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}

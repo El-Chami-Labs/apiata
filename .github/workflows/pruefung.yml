@@ -1,66 +1,160 @@
-# Feste Prüfungen bei jedem Push und Pull Request. Ergebnis als Haken im Pull Request.
-# Ohne package.json (Kit-Repo vor dem Setup) endet der Lauf grün nach dem ersten Schritt. Unfertig-Sperre und Kern-Tests
-# laufen erst mit projekt.json, auf main also erst nach dem Merge des Setups. Zeitgrenzen: Job 15 Minuten, Browser 5 Minuten
-# (zwei Versuche zu je 140 s).
-name: Prüfung
+name: APIATA Qualitätsprüfung (Gates 1–3)
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      preview_url:
+        description: "Optionale Vorschau-URL für Gate 3 (leer = lokale Astro-Vorschau)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  pruefung:
+  gate-1-schnell:
+    name: Gate 1 – Schnell (< 3 Min)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Abhängigkeiten installieren
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Gitleaks v8.30.1 installieren
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          mkdir -p "$HOME/.local/bin"
+          mv /tmp/gitleaks "$HOME/.local/bin/gitleaks"
+          chmod +x "$HOME/.local/bin/gitleaks"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/gitleaks" version
+
+      - name: Gate 1 ausführen (Format, Lint, Typen, Tests, Geheimnisse)
+        env:
+          CI: "true"
+        run: npm run pruef:schnell
+
+      - name: Versiegelten Gate-1-Beleg über Stop-Hook prüfen
+        run: node scripts/sperren/stop-gate1.mjs
+
+  gate-2-gruendlich:
+    name: Gate 2 – Gründlich (< 15 Min)
+    needs: gate-1-schnell
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: Aufräum-Wächter (tote Verweise, verwaiste Dateien, Laufreste, alte Namen)
-        run: |
-          git fetch --quiet --depth=1 origin main || true
-          node scripts/aufraeumen.mjs
-      - name: Projekt vorhanden?
-        id: projekt
-        run: |
-          if [ -f package.json ]; then echo "da=ja" >> "$GITHUB_OUTPUT"; else echo "Kein Projekt (package.json fehlt)"; fi
-          if [ -f projekt.json ]; then echo "setup=ja" >> "$GITHUB_OUTPUT"; else echo "Setup nicht gemergt (projekt.json fehlt)"; fi
-      - uses: actions/setup-node@v4
-        if: steps.projekt.outputs.da == 'ja'
+      - name: Repository auschecken
+        uses: actions/checkout@v4
         with:
-          node-version: 22
-          cache: npm
-      - name: Installieren
-        if: steps.projekt.outputs.da == 'ja'
-        run: npm ci
-      - name: Paket-Prüfung (Freigaben, Lizenzen)
-        if: steps.projekt.outputs.da == 'ja'
-        run: node scripts/pakete.mjs .
-      - name: Build
-        if: steps.projekt.outputs.da == 'ja'
-        run: npm run build
-      - name: Unfertig-Sperre (nur main)
-        if: steps.projekt.outputs.da == 'ja' && steps.projekt.outputs.setup == 'ja' && github.ref == 'refs/heads/main'
-        run: node scripts/unfertig-sperre.mjs dist --main
-      - name: Typen
-        if: steps.projekt.outputs.da == 'ja'
-        run: npm run typen
-      - name: Lint
-        if: steps.projekt.outputs.da == 'ja'
-        run: npm run lint
-      - name: Logik-Tests
-        if: steps.projekt.outputs.da == 'ja'
-        run: npm run test
-      - name: Datenschutz (fremde Quellen)
-        if: steps.projekt.outputs.da == 'ja'
-        run: node scripts/fremdquellen.mjs dist
-      - name: Fakten ohne Platzhalter
-        if: steps.projekt.outputs.da == 'ja'
-        run: node scripts/fakten.mjs dist
-      - name: Browser installieren
-        if: steps.projekt.outputs.da == 'ja'
-        timeout-minutes: 5
-        run: timeout 140 npx playwright install --with-deps chromium || { echo "Browser-Installation hängt, zweiter Versuch"; timeout 140 npx playwright install --with-deps chromium; }
-      - name: Kern-Tests und Layout-Wächter
-        if: steps.projekt.outputs.da == 'ja' && steps.projekt.outputs.setup == 'ja'
-        run: npm run e2e
-      - name: Messungen (blockieren nie)
-        if: steps.projekt.outputs.da == 'ja' && always()
-        continue-on-error: true
-        run: npm run messung || echo "Messungen gemeldet, blockieren nicht"
+          fetch-depth: 0
+
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Abhängigkeiten installieren
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Playwright Chromium installieren
+        run: npx playwright install --with-deps chromium
+
+      - name: Gate 2 ausführen (Build, E2E, Audit, Knip, jscpd, Lizenzen, Sperrklinke, Stryker)
+        env:
+          CI: "true"
+        run: npm run pruef:gruendlich
+
+      - name: Fehlerberichte hochladen
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate2-berichte
+          if-no-files-found: ignore
+          path: |
+            playwright-report/
+            test-results/
+            reports/mutation/
+            reports/jscpd/
+            bau/belege/gate2.json
+
+  gate-3-echt:
+    name: Gate 3 – Echte Vorschau & Lighthouse (≥ 90)
+    needs: gate-2-gruendlich
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node.js 22 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Abhängigkeiten installieren
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Chrome/Chromium für Lighthouse sicherstellen
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Gate 3 ausführen (Tote Links + Lighthouse Handy & Rechner)
+        env:
+          PREVIEW_URL: ${{ inputs.preview_url }}
+        run: |
+          if [ -n "$PREVIEW_URL" ]; then
+            node scripts/gates/gate3.mjs --url "$PREVIEW_URL"
+          else
+            npm run build
+            node scripts/gates/gate3.mjs
+          fi
+
+      - name: Lighthouse-Berichte und Gate-3-Beleg hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate3-berichte
+          if-no-files-found: ignore
+          path: |
+            reports/lighthouse-handy.json
+            reports/lighthouse-rechner.json
+            bau/belege/gate3.json
