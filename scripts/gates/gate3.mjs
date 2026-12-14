@@ -138,62 +138,102 @@ async function pruefeToteLinks(basisUrl) {
 }
 
 /**
- * Führt Lighthouse für ein Profil (Handy oder Rechner) aus und prüft die Schwellwerte >= 90.
+ * Berechnet den Median einer nicht-leeren Zahlenliste.
+ * @param {number[]} werte
+ * @returns {number}
+ */
+function median(werte) {
+  const sortiert = [...werte].sort((a, b) => a - b);
+  const mitte = Math.floor(sortiert.length / 2);
+  if (sortiert.length % 2 === 1) {
+    return sortiert[mitte] ?? 0;
+  }
+  return Math.round(((sortiert[mitte - 1] ?? 0) + (sortiert[mitte] ?? 0)) / 2);
+}
+
+/**
+ * Führt Lighthouse (Median aus 3 Läufen gegen Einzel-Ausreißer) für Handy oder Rechner aus
+ * und prüft die Schwellwerte >= 90.
  * @param {string} zielUrl
  * @param {"handy" | "rechner"} profil
  * @param {string} berichtPfad
  * @param {string | null} chromePfad
  */
 function fuehreLighthouseAus(zielUrl, profil, berichtPfad, chromePfad) {
-  const args = [
-    "lighthouse",
-    zielUrl,
-    "--only-categories=performance,accessibility,seo",
-    "--output=json",
-    `--output-path=${berichtPfad}`,
-    "--quiet",
-    "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage",
-  ];
-  if (profil === "rechner") {
-    args.push("--preset=desktop");
-  }
+  const laeufe = 3;
+  const kategorien = ["performance", "accessibility", "seo"];
+  /** @type {Record<string, number[]>} */
+  const messwerte = { performance: [], accessibility: [], seo: [] };
+  let gesamtDauerMs = 0;
 
   const env = { ...process.env };
   if (chromePfad) {
     env.CHROME_PATH = chromePfad;
   }
 
-  const lauf = fuehreBefehlAus(`Lighthouse (${profil})`, "npx", args, { env });
-  if (lauf.code !== 0 || !existsSync(berichtPfad)) {
-    return {
-      ok: false,
-      schritt: { ...lauf.schritt, status: /** @type {"rot"} */ ("rot") },
-    };
+  for (let durchlauf = 1; durchlauf <= laeufe; durchlauf += 1) {
+    const args = [
+      "lighthouse",
+      zielUrl,
+      "--only-categories=performance,accessibility,seo",
+      "--output=json",
+      `--output-path=${berichtPfad}`,
+      "--quiet",
+      "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage",
+    ];
+    if (profil === "rechner") {
+      args.push("--preset=desktop");
+    }
+
+    const lauf = fuehreBefehlAus(`Lighthouse (${profil} ${durchlauf}/${laeufe})`, "npx", args, {
+      env,
+    });
+    gesamtDauerMs += lauf.schritt.dauerMs;
+    if (lauf.code !== 0 || !existsSync(berichtPfad)) {
+      return {
+        ok: false,
+        schritt: {
+          ...lauf.schritt,
+          name: `Lighthouse (${profil})`,
+          dauerMs: gesamtDauerMs,
+          status: /** @type {"rot"} */ ("rot"),
+        },
+      };
+    }
+
+    const bericht = JSON.parse(readFileSync(berichtPfad, "utf8"));
+    if (bericht.runtimeError && bericht.runtimeError.code) {
+      console.error(
+        `FEHLER [lighthouse-${profil}]: Laufzeitfehler ${bericht.runtimeError.code}: ${bericht.runtimeError.message}`,
+      );
+      return {
+        ok: false,
+        schritt: {
+          ...lauf.schritt,
+          name: `Lighthouse (${profil})`,
+          dauerMs: gesamtDauerMs,
+          status: /** @type {"rot"} */ ("rot"),
+        },
+      };
+    }
+
+    for (const kategorie of kategorien) {
+      const rohWert = bericht.categories?.[kategorie]?.score;
+      const punkte = typeof rohWert === "number" ? Math.round(rohWert * 100) : 0;
+      messwerte[kategorie]?.push(punkte);
+    }
   }
 
-  const bericht = JSON.parse(readFileSync(berichtPfad, "utf8"));
-  if (bericht.runtimeError && bericht.runtimeError.code) {
-    console.error(
-      `FEHLER [lighthouse-${profil}]: Laufzeitfehler ${bericht.runtimeError.code}: ${bericht.runtimeError.message}`,
-    );
-    return {
-      ok: false,
-      schritt: { ...lauf.schritt, status: /** @type {"rot"} */ ("rot") },
-    };
-  }
-
-  const kategorien = ["performance", "accessibility", "seo"];
   let unterschritten = false;
   const werte = [];
 
   for (const kategorie of kategorien) {
-    const rohWert = bericht.categories?.[kategorie]?.score;
-    const punkte = typeof rohWert === "number" ? Math.round(rohWert * 100) : 0;
+    const punkte = median(messwerte[kategorie] ?? [0]);
     werte.push(`${kategorie}=${punkte}`);
     if (punkte < LIGHTHOUSE_MIN_PUNKTE) {
       unterschritten = true;
       console.error(
-        `FEHLER [lighthouse-${profil}]: Kategorie "${kategorie}" liegt bei ${punkte} (erforderlich >= ${LIGHTHOUSE_MIN_PUNKTE}).`,
+        `FEHLER [lighthouse-${profil}]: Median "${kategorie}" liegt bei ${punkte} (erforderlich >= ${LIGHTHOUSE_MIN_PUNKTE}).`,
       );
     }
   }
@@ -202,8 +242,11 @@ function fuehreLighthouseAus(zielUrl, profil, berichtPfad, chromePfad) {
   return {
     ok: !unterschritten,
     schritt: {
-      ...lauf.schritt,
+      name: `Lighthouse (${profil})`,
+      befehl: `npx lighthouse ${zielUrl} (${profil}, Median aus ${laeufe} Läufen)`,
       status: /** @type {"gruen" | "rot"} */ (unterschritten ? "rot" : "gruen"),
+      warnungen: unterschritten ? 1 : 0,
+      dauerMs: gesamtDauerMs,
     },
   };
 }
