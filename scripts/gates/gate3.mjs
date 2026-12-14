@@ -152,7 +152,7 @@ function fuehreLighthouseAus(zielUrl, profil, berichtPfad, chromePfad) {
     "--output=json",
     `--output-path=${berichtPfad}`,
     "--quiet",
-    "--chrome-flags=--headless=new --no-sandbox --disable-gpu",
+    "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage",
   ];
   if (profil === "rechner") {
     args.push("--preset=desktop");
@@ -264,7 +264,7 @@ async function haupt() {
           "npx",
           ["astro", "preview", "--host", "127.0.0.1", "--port", "4321"],
           {
-            stdio: "pipe",
+            stdio: "ignore",
             env: process.env,
           },
         );

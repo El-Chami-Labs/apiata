@@ -169,6 +169,10 @@ jobs:
             npx playwright install --with-deps chromium
           fi
 
+      - name: Projekt für lokale Vorschau bauen
+        if: inputs.preview_url == ''
+        run: npm run build
+
       - name: Gate 3 ausführen (Tote Links + Lighthouse Handy & Rechner)
         env:
           PREVIEW_URL: ${{ inputs.preview_url }}
@@ -178,16 +182,16 @@ jobs:
             if [ -n "$PREVIEW_URL" ]; then
               node scripts/gates/gate3.mjs --url "$PREVIEW_URL"
             else
-              npm run build
               node scripts/gates/gate3.mjs
             fi
           ) 2>&1 | tee /tmp/gate3.log || {
-            ERR=$(tail -n 30 /tmp/gate3.log | tr '\n' ' ' | cut -c1-900)
+            ERR=$(tail -n 30 /tmp/gate3.log | tr '\n' ' ' | tail -c 900)
             echo "::error title=Gate 3 fehlgeschlagen::$ERR"
             exit 1
           }
           BELEG=$(grep 'BELEG VERSIEGELT' /tmp/gate3.log | tail -n 1 || true)
-          if [ -n "$BELEG" ]; then echo "::notice title=Gate 3 Beleg::$BELEG"; fi
+          LH=$(grep '^Lighthouse (' /tmp/gate3.log | tr '\n' ' | ' || true)
+          if [ -n "$BELEG" ]; then echo "::notice title=Gate 3 Beleg::$BELEG | $LH"; fi
 
       - name: Lighthouse-Berichte und Gate-3-Beleg hochladen
         if: always()
