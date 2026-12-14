@@ -63,7 +63,7 @@ ENTWICKLUNGS- UND PRÜFWERKZEUGE
     Zweck: Erkennung von doppeltem Code in src/
     Hinweis: Copyright (c) Andrey Kucherenko (https://github.com/kucherenko/jscpd)
 
-11. knip (Version 6.56.1)
+11. knip (Version 6.55.0)
     Lizenz: ISC
     Zweck: Erkennung von totem Code, ungenutzten Exporten und Paketen
     Hinweis: Copyright (c) Lars Kappert (https://knip.dev)
@@ -73,7 +73,7 @@ ENTWICKLUNGS- UND PRÜFWERKZEUGE
     Zweck: Prüfung von Performance, Barrierefreiheit und SEO
     Hinweis: Copyright (c) Google LLC (https://github.com/GoogleChrome/lighthouse)
 
-13. prettier (Version 3.10.3)
+13. prettier (Version 3.10.1)
     Lizenz: MIT
     Zweck: Einheitliche automatische Code-Formatierung
     Hinweis: Copyright (c) James Long and contributors (https://prettier.io)
