@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -245,6 +245,46 @@ describe("sperrklinke.mjs & lizenzen.mjs (ROT & GRUEN)", () => {
     expect(gruen.ok).toBe(true);
     expect(gruen.verletzungen).toEqual([]);
     expect(gruen.absenkHinweise.length).toBe(1);
+  });
+
+  it("ROT: Lizenz- und Fremdteile-Prüfung lehnt ^-Version, GPL-Lizenz und Größen-Platzhalter ab", () => {
+    const temp = erstelleTempOrdner("apiata-lizenzen-");
+    mkdirSync(path.join(temp, "bau"), { recursive: true });
+    writeFileSync(
+      path.join(temp, "package.json"),
+      JSON.stringify({
+        name: "test-rot",
+        dependencies: { "beispiel-gpl": "^1.0.0" },
+        overrides: { qs: "^6.17.0" },
+      }),
+      "utf8",
+    );
+    writeFileSync(
+      path.join(temp, "bau", "fremdteile.json"),
+      JSON.stringify({
+        stand: "2026-12-14",
+        eintraege: [
+          {
+            name: "beispiel-gpl",
+            version: "^1.0.0",
+            lizenz: "GPL-3.0-only",
+            groesse: "wird im CI geprüft",
+            bereich: "produkt",
+            zweck: "Test",
+            begruendung: "Test",
+          },
+        ],
+      }),
+      "utf8",
+    );
+    writeFileSync(path.join(temp, "THIRD_PARTY_NOTICES"), "beispiel-gpl\n", "utf8");
+
+    const ergebnis = pruefeLizenzen(temp);
+    expect(ergebnis.ok).toBe(false);
+    expect(ergebnis.fehler.some((f) => f.includes("keine exakte Version"))).toBe(true);
+    expect(ergebnis.fehler.some((f) => f.includes("Verbotene Lizenz"))).toBe(true);
+    expect(ergebnis.fehler.some((f) => f.includes("Platzhalter"))).toBe(true);
+    expect(ergebnis.fehler.some((f) => f.includes('Override "qs"'))).toBe(true);
   });
 
   it("GRUEN: Lizenz- und Fremdteile-Prüfung besteht für das aktuelle Repository", () => {

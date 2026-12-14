@@ -149,13 +149,21 @@ export function pruefeLizenzen(cwd = process.cwd()) {
       fehler.push("Ungültiger Eintrag in bau/fremdteile.json (kein Objekt).");
       continue;
     }
-    const pflichtFelder = ["name", "version", "lizenz", "zweck", "begruendung"];
+    const pflichtFelder = ["name", "version", "lizenz", "groesse", "zweck", "begruendung"];
     for (const feld of pflichtFelder) {
       if (typeof eintrag[feld] !== "string" || eintrag[feld].trim().length === 0) {
         fehler.push(
           `Eintrag "${String(eintrag.name ?? "unbekannt")}" in bau/fremdteile.json: Pflichtfeld "${feld}" fehlt oder ist leer.`,
         );
       }
+    }
+    if (
+      typeof eintrag.groesse === "string" &&
+      /(?:wird\s+im\s+ci|platzhalter|\btbd\b|\btodo\b)/i.test(eintrag.groesse)
+    ) {
+      fehler.push(
+        `Eintrag "${String(eintrag.name ?? "unbekannt")}" in bau/fremdteile.json: Feld "groesse" enthält noch einen Platzhalter ("${eintrag.groesse}").`,
+      );
     }
 
     if (typeof eintrag.name === "string") {
@@ -200,6 +208,14 @@ export function pruefeLizenzen(cwd = process.cwd()) {
     if (eintrag.version !== version) {
       fehler.push(
         `Versionsabweichung für "${name}": package.json="${String(version)}" vs. bau/fremdteile.json="${String(eintrag.version)}".`,
+      );
+    }
+  }
+
+  for (const [name, version] of Object.entries(pkg.overrides ?? {})) {
+    if (typeof version !== "string" || !EXAKTE_VERSION.test(version)) {
+      fehler.push(
+        `Override "${name}" in package.json hat keine exakte Version ("${String(version)}").`,
       );
     }
   }

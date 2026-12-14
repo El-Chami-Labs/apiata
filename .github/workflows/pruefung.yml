@@ -58,22 +58,6 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/gitleaks" version
 
-      - name: Paketgrößen der direkten Abhängigkeiten messen
-        run: |
-          GROESSEN=$(node -e '
-            const fs = require("node:fs");
-            const { execFileSync } = require("node:child_process");
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
-            const out = [];
-            for (const [n, v] of Object.entries(deps)) {
-              const s = execFileSync("npm", ["view", `${n}@${v}`, "dist.unpackedSize"], { encoding: "utf8" }).trim();
-              out.push(`${n}@${v}=${s}`);
-            }
-            console.log(out.join("; "));
-          ')
-          echo "::notice title=Paketgroessen::$GROESSEN"
-
       - name: Gate 1 ausführen (Format, Lint, Typen, Tests, Geheimnisse)
         env:
           CI: "true"
