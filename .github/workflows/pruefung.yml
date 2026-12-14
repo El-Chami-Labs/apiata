@@ -66,6 +66,12 @@ jobs:
           npm run pruef:schnell 2>&1 | tee /tmp/gate1.log || {
             ERR=$(tail -n 30 /tmp/gate1.log | tr '\n' ' ' | cut -c1-900)
             echo "::error title=Gate 1 fehlgeschlagen::$ERR"
+            if grep -q "Code style issues found" /tmp/gate1.log; then
+              for f in $(npx prettier --list-different . 2>/dev/null | head -n 5); do
+                D=$(npx prettier "$f" | diff -u "$f" - | head -n 25 | tr '\n' '|' | cut -c1-900 || true)
+                echo "::error title=Prettier Diff ($f)::$D"
+              done
+            fi
             exit 1
           }
           BELEG=$(grep 'BELEG VERSIEGELT' /tmp/gate1.log | tail -n 1 || true)
