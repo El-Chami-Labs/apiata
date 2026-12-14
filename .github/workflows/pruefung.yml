@@ -37,6 +37,7 @@ jobs:
       - name: Abhängigkeiten installieren
         run: |
           set -o pipefail
+          npm install -g npm@12.2.2
           if [ -f package-lock.json ]; then
             npm ci 2>&1 | tee /tmp/npm-install.log
           else
@@ -91,6 +92,8 @@ jobs:
 
       - name: Abhängigkeiten installieren
         run: |
+          set -o pipefail
+          npm install -g npm@12.2.2
           if [ -f package-lock.json ]; then
             npm ci
           else
@@ -144,6 +147,8 @@ jobs:
 
       - name: Abhängigkeiten installieren
         run: |
+          set -o pipefail
+          npm install -g npm@12.2.2
           if [ -f package-lock.json ]; then
             npm ci
           else
