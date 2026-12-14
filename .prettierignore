@@ -1,0 +1,9 @@
+dist/
+.astro/
+node_modules/
+reports/
+playwright-report/
+test-results/
+bau/belege/
+package-lock.json
+THIRD_PARTY_NOTICES

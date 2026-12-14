@@ -1,0 +1,58 @@
+---
+import { angebotBereich } from "../angebot/index";
+import { checkBereich } from "../check/index";
+import BasisLayout from "../layouts/BasisLayout.astro";
+import { rechtlichesBereich } from "../rechtliches/index";
+import { startseiteBereich } from "../startseite/index";
+import { wartelisteBereich } from "../warteliste/index";
+import { wissenBereich } from "../wissen/index";
+
+const beschreibung =
+  "APIATA Projekt-Fundament: Geprüftes Grundgerüst aus Astro und TypeScript für die künftige Webseite.";
+const bereiche = [
+  startseiteBereich,
+  angebotBereich,
+  checkBereich,
+  wissenBereich,
+  wartelisteBereich,
+  rechtlichesBereich,
+];
+---
+
+<BasisLayout titel={startseiteBereich.titel} beschreibung={beschreibung}>
+  <h1>APIATA – Projekt-Fundament</h1>
+  <div class="hinweis-kasten">
+    <p>
+      <strong>Projekt-Fundament – Funktionen folgen in eigenen Läufen.</strong>
+    </p>
+    <p>
+      Diese Seite zeigt das geprüfte technische Grundgerüst. Produktinhalte, APIATA-Check und
+      Warteliste werden schrittweise nach Plan umgesetzt.
+    </p>
+  </div>
+
+  <h2>Angelegte Fachbereiche (Status: Gerüst)</h2>
+  <ul class="bereich-liste">
+    {bereiche.map((bereich) => (
+      <li class="bereich-karte">
+        <div class="bereich-kopf">
+          <strong>{bereich.titel}</strong>
+          <span class="bereich-status">
+            Route: {bereich.route} · Status: {bereich.status}
+          </span>
+        </div>
+        <p>{bereich.beschreibung}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Pflichtseiten</h2>
+  <ul>
+    <li>
+      <a href="/impressum">Impressum</a>
+    </li>
+    <li>
+      <a href="/datenschutz">Datenschutzerklärung</a>
+    </li>
+  </ul>
+</BasisLayout>

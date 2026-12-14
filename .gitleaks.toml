@@ -1,0 +1,4 @@
+title = "APIATA Gitleaks-Konfiguration"
+
+[extend]
+useDefault = true

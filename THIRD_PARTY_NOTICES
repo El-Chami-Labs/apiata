@@ -1,0 +1,109 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+============================================
+
+Dieses Projekt (APIATA Webseite) nutzt die nachfolgend aufgeführten Fremdteile.
+Alle Versionen sind fest gepinnt; es werden keine GPL- oder AGPL-Pakete eingesetzt.
+Maßgebliche Maschinenliste: bau/fremdteile.json
+
+--------------------------------------------------------------------------------
+PRODUKT-ABHÄNGIGKEITEN
+--------------------------------------------------------------------------------
+
+1. astro (Version 7.5.1)
+   Lizenz: MIT
+   Zweck: Statischer Website-Generator für die APIATA-Webseite
+   Hinweis: Copyright (c) Astro contributors (https://github.com/withastro/astro)
+
+--------------------------------------------------------------------------------
+ENTWICKLUNGS- UND PRÜFWERKZEUGE
+--------------------------------------------------------------------------------
+
+2. @astrojs/check (Version 0.9.12)
+   Lizenz: MIT
+   Zweck: Typ- und Vorlagenprüfung für .astro-Dateien
+   Hinweis: Copyright (c) Astro contributors (https://github.com/withastro/language-tools)
+
+3. @eslint/js (Version 10.0.1)
+   Lizenz: MIT
+   Zweck: Offizielles Basis-Regelwerk für ESLint 10
+   Hinweis: Copyright OpenJS Foundation and other contributors (https://eslint.org)
+
+4. @playwright/test (Version 1.63.0)
+   Lizenz: Apache-2.0
+   Zweck: End-to-End-Prüfung der Kernwege im echten Browser
+   Hinweis: Copyright (c) Microsoft Corporation (https://playwright.dev)
+
+5. @stryker-mutator/core (Version 10.1.1)
+   Lizenz: Apache-2.0
+   Zweck: Mutationstests für Sicherheits- und Validierungs-Kernlogik
+   Hinweis: Copyright (c) Stryker Mutator contributors (https://stryker-mutator.io)
+
+6. @stryker-mutator/vitest-runner (Version 10.1.1)
+   Lizenz: Apache-2.0
+   Zweck: Anbindung von Stryker an Vitest
+   Hinweis: Copyright (c) Stryker Mutator contributors (https://stryker-mutator.io)
+
+7. @types/node (Version 22.20.5)
+   Lizenz: MIT
+   Zweck: TypeScript-Typdefinitionen für Node.js 22
+   Hinweis: Copyright (c) DefinitelyTyped contributors (https://github.com/DefinitelyTyped/DefinitelyTyped)
+
+8. eslint (Version 10.17.0)
+   Lizenz: MIT
+   Zweck: Statische Code-Qualitätsprüfung mit 0 Warnungen
+   Hinweis: Copyright OpenJS Foundation and other contributors (https://eslint.org)
+
+9. globals (Version 17.14.0)
+   Lizenz: MIT
+   Zweck: Standardisierte Liste globaler Bezeichner für ESLint
+   Hinweis: Copyright (c) Sindre Sorhus (https://github.com/sindresorhus/globals)
+
+10. jscpd (Version 5.4.3)
+    Lizenz: MIT
+    Zweck: Erkennung von doppeltem Code in src/
+    Hinweis: Copyright (c) Andrey Kucherenko (https://github.com/kucherenko/jscpd)
+
+11. knip (Version 6.55.0)
+    Lizenz: ISC
+    Zweck: Erkennung von totem Code, ungenutzten Exporten und Paketen
+    Hinweis: Copyright (c) Lars Kappert (https://knip.dev)
+
+12. lighthouse (Version 13.8.0)
+    Lizenz: Apache-2.0
+    Zweck: Prüfung von Performance, Barrierefreiheit und SEO
+    Hinweis: Copyright (c) Google LLC (https://github.com/GoogleChrome/lighthouse)
+
+13. prettier (Version 3.10.1)
+    Lizenz: MIT
+    Zweck: Einheitliche automatische Code-Formatierung
+    Hinweis: Copyright (c) James Long and contributors (https://prettier.io)
+
+14. prettier-plugin-astro (Version 1.1.2)
+    Lizenz: MIT
+    Zweck: Prettier-Erweiterung für .astro-Dateien
+    Hinweis: Copyright (c) Astro contributors (https://github.com/withastro/prettier-plugin-astro)
+
+15. typescript (Version 6.0.3)
+    Lizenz: Apache-2.0
+    Zweck: Strenge statische Typprüfung (tsc --noEmit)
+    Hinweis: Copyright (c) Microsoft Corporation (https://www.typescriptlang.org)
+
+16. typescript-eslint (Version 8.74.0)
+    Lizenz: MIT
+    Zweck: TypeScript-Parser und -Regeln für ESLint 10
+    Hinweis: Copyright (c) typescript-eslint contributors (https://typescript-eslint.io)
+
+17. vitest (Version 5.1.0)
+    Lizenz: MIT
+    Zweck: Ausführung von Unit-, Integrations-, Sicherheits- und Sperren-Tests
+    Hinweis: Copyright (c) VoidZero Inc. and Vitest contributors (https://vitest.dev)
+
+18. gitleaks (Version 8.30.1)
+    Lizenz: MIT
+    Zweck: Geheimnis-Scanner in pre-commit, Agent-Hook, Gate 1 und CI
+    Hinweis: Copyright (c) Zachary Rice (https://github.com/gitleaks/gitleaks)
+
+19. npm audit (Version eingebaut (npm CLI))
+    Lizenz: Artistic-2.0
+    Zweck: Prüfung auf bekannte Sicherheitslücken in Paketen
+    Hinweis: Copyright (c) npm, Inc. and contributors (https://github.com/npm/cli)

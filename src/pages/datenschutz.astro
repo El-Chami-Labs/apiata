@@ -1,0 +1,47 @@
+---
+import BasisLayout from "../layouts/BasisLayout.astro";
+import { brauchtCookieBanner } from "../rechtliches/index";
+
+const beschreibung =
+  "Datenschutzhinweise nach DSGVO für APIATA: EU-Hosting, kein Tracking, kein unnötiges Cookie-Banner.";
+const cookieBannerNoetig = brauchtCookieBanner();
+const trackingHinweis = cookieBannerNoetig
+  ? "Tracking aktiv – Einwilligung erforderlich."
+  : "Kein Drittanbieter-Tracking, keine externen Schrift-CDNs und keine Analyse-Cookies aktiv. Daher ist derzeit kein Cookie-Banner erforderlich.";
+---
+
+<BasisLayout titel="Datenschutz" beschreibung={beschreibung}>
+  <h1>Datenschutzerklärung</h1>
+  <div class="hinweis-kasten">
+    <p>
+      <strong>Platzhalter-Gerüst vor Veröffentlichung:</strong> Die Angaben zur verantwortlichen
+      Stelle sowie zu finalen EU-Auftragsverarbeitern (AVV) werden vor dem Livegang vervollständigt.
+    </p>
+  </div>
+
+  <h2>Verantwortliche Stelle</h2>
+  <p>
+    [Platzhalter: Name, Anschrift und Datenschutz-Kontakt der verantwortlichen Stelle gemäß Art. 13
+    DSGVO]
+  </p>
+
+  <h2>Hosting in der EU und Datenminimierung</h2>
+  <p>
+    Diese Webseite wird statisch ausgeliefert und ist für EU-Hosting vorgesehen. Es werden nur Daten
+    verarbeitet, die für den sicheren Betrieb technisch erforderlich sind.
+  </p>
+
+  <h2>Kein Tracking, kein Cookie-Banner</h2>
+  <p>Aktueller Status: {trackingHinweis}</p>
+
+  <h2>Ihre Rechte nach DSGVO</h2>
+  <p>
+    Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
+    Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art.
+    21 DSGVO) und Beschwerde bei einer Datenschutz-Aufsichtsbehörde.
+  </p>
+
+  <p>
+    <a href="/">Zurück zur Startseite</a>
+  </p>
+</BasisLayout>

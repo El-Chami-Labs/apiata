@@ -1,0 +1,176 @@
+{
+  "stand": "2026-12-14",
+  "eintraege": [
+    {
+      "name": "astro",
+      "version": "7.5.1",
+      "lizenz": "MIT",
+      "groesse": "3,11 MB (3.114.001 B, unpacked)",
+      "bereich": "produkt",
+      "zweck": "Statischer Website-Generator für die APIATA-Webseite",
+      "begruendung": "Liefert statisches HTML ohne unnötiges Client-JavaScript, volle SEO- und Barrierefreiheits-Kontrolle und geringe Komplexität (Entscheidung E-1)."
+    },
+    {
+      "name": "@astrojs/check",
+      "version": "0.9.12",
+      "lizenz": "MIT",
+      "groesse": "15,7 kB (15.663 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Typ- und Vorlagenprüfung für .astro-Dateien in Gate 1",
+      "begruendung": "Erzwingt Typensicherheit auch innerhalb von Astro-Seiten und -Layouts."
+    },
+    {
+      "name": "@eslint/js",
+      "version": "10.0.1",
+      "lizenz": "MIT",
+      "groesse": "15,7 kB (15.687 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Offizielles Basis-Regelwerk für ESLint 10",
+      "begruendung": "Stellt die empfohlenen JavaScript-Grundregeln für Flat Config bereit."
+    },
+    {
+      "name": "@playwright/test",
+      "version": "1.63.0",
+      "lizenz": "Apache-2.0",
+      "groesse": "28,5 kB (28.544 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "End-to-End-Prüfung der Kernwege im echten Browser (Desktop & Handy)",
+      "begruendung": "Prüft Navigation, Barrierefreiheit, Konsolenfehler und Layout-Stabilität zuverlässig auf 1280px und 390px."
+    },
+    {
+      "name": "@stryker-mutator/core",
+      "version": "10.1.1",
+      "lizenz": "Apache-2.0",
+      "groesse": "1,23 MB (1.230.542 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Mutationstests für Sicherheits- und Validierungs-Kernlogik in Gate 2",
+      "begruendung": "Beweist, dass Tests Fehler tatsächlich erkennen statt nur Zeilen auszuführen."
+    },
+    {
+      "name": "@stryker-mutator/vitest-runner",
+      "version": "10.1.1",
+      "lizenz": "Apache-2.0",
+      "groesse": "92,5 kB (92.518 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Anbindung von Stryker an Vitest",
+      "begruendung": "Ermöglicht schnelle, isolierte Mutationsläufe direkt über die bestehende Vitest-Konfiguration."
+    },
+    {
+      "name": "@types/node",
+      "version": "22.20.5",
+      "lizenz": "MIT",
+      "groesse": "2,44 MB (2.438.360 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "TypeScript-Typdefinitionen für Node.js 22",
+      "begruendung": "Notwendig für strenge Typprüfung von Konfigurations- und Testdateien mit node:*-Modulen."
+    },
+    {
+      "name": "eslint",
+      "version": "10.17.0",
+      "lizenz": "MIT",
+      "groesse": "2,99 MB (2.990.121 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Statische Code-Qualitätsprüfung mit 0 Warnungen in Gate 1",
+      "begruendung": "Verhindert häufige Laufzeitfehler, ungenutzte Variablen und unerwünschte Konsolen-Ausgaben im Produktcode."
+    },
+    {
+      "name": "globals",
+      "version": "17.14.0",
+      "lizenz": "MIT",
+      "groesse": "258,7 kB (258.712 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Standardisierte Liste globaler Bezeichner (Node/Browser) für ESLint",
+      "begruendung": "Standard-Baustein für ESLint Flat Config ohne manuelle Pflege globaler Variablen."
+    },
+    {
+      "name": "jscpd",
+      "version": "5.4.3",
+      "lizenz": "MIT",
+      "groesse": "16,6 kB (16.634 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Erkennung von doppeltem Code in src/ (Gate 2)",
+      "begruendung": "Sichert Regel 5 (Eine Wahrheit) und verhindert stilles Kopieren von Logik."
+    },
+    {
+      "name": "knip",
+      "version": "6.55.0",
+      "lizenz": "ISC",
+      "groesse": "1,69 MB (1.688.081 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Erkennung von totem Code, ungenutzten Exporten und ungenutzten Paketen (Gate 2)",
+      "begruendung": "Hält die Codebasis schlank (Regel 6 & 7) und verhindert vergessene Altlasten."
+    },
+    {
+      "name": "lighthouse",
+      "version": "13.8.0",
+      "lizenz": "Apache-2.0",
+      "groesse": "19,50 MB (19.495.494 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Prüfung von Performance, Barrierefreiheit und SEO auf Handy und Rechner (Gate 3)",
+      "begruendung": "Liefert objektive Messwerte (≥ 90) vor jeder Veröffentlichung."
+    },
+    {
+      "name": "prettier",
+      "version": "3.10.1",
+      "lizenz": "MIT",
+      "groesse": "11,44 MB (11.442.158 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Einheitliche automatische Code-Formatierung in Gate 1",
+      "begruendung": "Beseitigt Stil-Diskussionen und hält Diffs klein und lesbar."
+    },
+    {
+      "name": "prettier-plugin-astro",
+      "version": "1.1.2",
+      "lizenz": "MIT",
+      "groesse": "178,2 kB (178.198 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Prettier-Erweiterung für .astro-Dateien",
+      "begruendung": "Stellt einheitliche Formatierung auch für Astro-Seiten und Layouts sicher."
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "lizenz": "Apache-2.0",
+      "groesse": "24,35 MB (24.346.827 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Strenge statische Typprüfung (tsc --noEmit) in Gate 1",
+      "begruendung": "Fängt Schnittstellen- und Null-Fehler frühzeitig vor der Ausführung ab."
+    },
+    {
+      "name": "typescript-eslint",
+      "version": "8.74.0",
+      "lizenz": "MIT",
+      "groesse": "42,7 kB (42.700 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "TypeScript-Parser und -Regeln für ESLint 10",
+      "begruendung": "Verbindet ESLint sauber mit TypeScript-Syntax und strengen Typ-Importregeln."
+    },
+    {
+      "name": "vitest",
+      "version": "5.1.0",
+      "lizenz": "MIT",
+      "groesse": "2,88 MB (2.878.460 B, unpacked)",
+      "bereich": "entwicklung",
+      "zweck": "Ausführung von Unit-, Integrations-, Sicherheits- und Sperren-Tests in Gate 1",
+      "begruendung": "Schneller TypeScript-Testläufer im Millisekunden-Bereich mit direkter Stryker-Unterstützung."
+    },
+    {
+      "name": "gitleaks",
+      "version": "8.30.1",
+      "lizenz": "MIT",
+      "groesse": "8,23 MB (8.230.402 B, linux_x64.tar.gz)",
+      "bereich": "entwicklung",
+      "zweck": "Geheimnis-Scanner in pre-commit, Agent-Hook, Gate 1 und CI",
+      "begruendung": "Erzwingt Regel 12 (Geheimnisse bleiben geheim) vor Commit und Push."
+    },
+    {
+      "name": "npm audit",
+      "version": "eingebaut (npm CLI)",
+      "lizenz": "Artistic-2.0",
+      "groesse": "0 B (in npm enthalten)",
+      "bereich": "entwicklung",
+      "zweck": "Prüfung auf bekannte Sicherheitslücken in Paketen (Gate 2)",
+      "begruendung": "Ohne Zusatzinstallation verfügbar und deckt direkte sowie transitive Abhängigkeiten ab."
+    }
+  ]
+}

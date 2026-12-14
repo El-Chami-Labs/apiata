@@ -1,0 +1,58 @@
+{
+  "name": "apiata-webseite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "vorschau": "astro preview --host 127.0.0.1 --port 4321",
+    "format": "prettier --write .",
+    "pruef:format": "prettier --check .",
+    "pruef:lint": "eslint . --max-warnings=0",
+    "pruef:typen": "astro check && tsc --noEmit",
+    "pruef:tests": "vitest run",
+    "pruef:sicherheit": "vitest run tests/sicherheit",
+    "pruef:geheimnisse": "node scripts/sperren/geheimnis-hook.mjs --scan",
+    "pruef:wege": "playwright test",
+    "pruef:tot": "knip",
+    "pruef:doppelt": "jscpd src",
+    "pruef:luecken": "npm audit --audit-level=low",
+    "pruef:lizenzen": "node scripts/lizenzen.mjs",
+    "pruef:mutation": "stryker run",
+    "pruef:sperren": "vitest run tests/sperren",
+    "pruef:schnell": "node scripts/gates/gate1.mjs",
+    "pruef:gruendlich": "node scripts/gates/gate2.mjs",
+    "pruef:echt": "node scripts/gates/gate3.mjs",
+    "hooks:einrichten": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@types/node": "22.20.5",
+    "eslint": "10.17.0",
+    "globals": "17.14.0",
+    "jscpd": "5.4.3",
+    "knip": "6.55.0",
+    "lighthouse": "13.8.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.0"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "minimatch": "11.0.13",
+    "qs": "6.17.2"
+  }
+}

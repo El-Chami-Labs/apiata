@@ -1,0 +1,71 @@
+---
+import "../styles/basis.css";
+
+interface Props {
+  titel: string;
+  beschreibung: string;
+}
+
+const { titel, beschreibung } = Astro.props;
+const pfad = Astro.url.pathname;
+const startAktiv = pfad === "/" ? "page" : undefined;
+const impressumAktiv = pfad === "/impressum" ? "page" : undefined;
+const datenschutzAktiv = pfad === "/datenschutz" ? "page" : undefined;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={beschreibung} />
+    <title>{titel} – APIATA</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">
+      Zum Hauptinhalt springen
+    </a>
+    <header class="seiten-kopf">
+      <div class="seiten-kopf-innen">
+        <a class="marke" href="/">
+          APIATA
+        </a>
+        <nav aria-label="Hauptnavigation">
+          <ul class="hauptnav-liste">
+            <li>
+              <a href="/" aria-current={startAktiv}>
+                Startseite
+              </a>
+            </li>
+            <li>
+              <a href="/impressum" aria-current={impressumAktiv}>
+                Impressum
+              </a>
+            </li>
+            <li>
+              <a href="/datenschutz" aria-current={datenschutzAktiv}>
+                Datenschutz
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt" class="seiten-inhalt">
+      <slot />
+    </main>
+    <footer class="seiten-fuss">
+      <div class="seiten-fuss-innen">
+        <p>APIATA – Projekt-Fundament (kein Tracking, keine Drittanbieter-Skripte)</p>
+        <ul class="fuss-liste">
+          <li>
+            <a href="/impressum">Impressum</a>
+          </li>
+          <li>
+            <a href="/datenschutz">Datenschutz</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
