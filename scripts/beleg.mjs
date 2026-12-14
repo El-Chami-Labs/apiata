@@ -69,7 +69,7 @@ export function ermittleArbeitsbaumHash(cwd = process.cwd()) {
     maxBuffer: 20 * 1024 * 1024,
   });
 
-  let diffText = "";
+  let diffText;
   if (diffHead.status === 0) {
     diffText = diffHead.stdout;
   } else {

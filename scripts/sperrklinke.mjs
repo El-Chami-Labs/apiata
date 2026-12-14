@@ -27,7 +27,9 @@ function ladeGrenzen(altbestandPfad) {
     daten = JSON.parse(readFileSync(altbestandPfad, "utf8"));
   } catch (fehler) {
     const nachricht = fehler instanceof Error ? fehler.message : String(fehler);
-    throw new Error(`Altbestand-Datei ist kein gültiges JSON (${altbestandPfad}): ${nachricht}`);
+    throw new Error(`Altbestand-Datei ist kein gültiges JSON (${altbestandPfad}): ${nachricht}`, {
+      cause: fehler,
+    });
   }
 
   if (
