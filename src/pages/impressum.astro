@@ -1,11 +1,11 @@
 ---
 import BasisLayout from "../layouts/BasisLayout.astro";
+
+const beschreibung =
+  "Pflichtangaben nach § 5 DDG für die APIATA-Webseite (Gerüst-Platzhalter vor Veröffentlichung).";
 ---
 
-<BasisLayout
-  titel="Impressum"
-  beschreibung="Pflichtangaben nach § 5 DDG für die APIATA-Webseite (Gerüst-Platzhalter vor Veröffentlichung)."
->
+<BasisLayout titel="Impressum" beschreibung={beschreibung}>
   <h1>Impressum</h1>
   <div class="hinweis-kasten">
     <p>

@@ -8,6 +8,11 @@ interface Props {
 
 const { titel, beschreibung } = Astro.props;
 const pfad = Astro.url.pathname;
+const navEintraege = [
+  { href: "/", label: "Startseite" },
+  { href: "/impressum", label: "Impressum" },
+  { href: "/datenschutz", label: "Datenschutz" },
+];
 ---
 
 <!doctype html>
@@ -25,19 +30,15 @@ const pfad = Astro.url.pathname;
         <a class="marke" href="/">APIATA</a>
         <nav aria-label="Hauptnavigation">
           <ul class="hauptnav-liste">
-            <li>
-              <a href="/" aria-current={pfad === "/" ? "page" : undefined}>Startseite</a>
-            </li>
-            <li>
-              <a href="/impressum" aria-current={pfad === "/impressum" ? "page" : undefined}>
-                Impressum
-              </a>
-            </li>
-            <li>
-              <a href="/datenschutz" aria-current={pfad === "/datenschutz" ? "page" : undefined}>
-                Datenschutz
-              </a>
-            </li>
+            {
+              navEintraege.map((eintrag) => (
+                <li>
+                  <a href={eintrag.href} aria-current={pfad === eintrag.href ? "page" : undefined}>
+                    {eintrag.label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
       </div>

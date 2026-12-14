@@ -2,16 +2,15 @@
 import BasisLayout from "../layouts/BasisLayout.astro";
 import { brauchtCookieBanner } from "../rechtliches/index";
 
+const beschreibung =
+  "Datenschutzhinweise nach DSGVO für APIATA: EU-Hosting, kein Tracking, kein unnötiges Cookie-Banner.";
 const cookieBannerNoetig = brauchtCookieBanner();
 const trackingHinweis = cookieBannerNoetig
   ? "Tracking aktiv – Einwilligung erforderlich."
   : "Kein Drittanbieter-Tracking, keine externen Schrift-CDNs und keine Analyse-Cookies aktiv. Daher ist derzeit kein Cookie-Banner erforderlich.";
 ---
 
-<BasisLayout
-  titel="Datenschutz"
-  beschreibung="Datenschutzhinweise nach DSGVO für APIATA: EU-Hosting, kein Tracking, kein unnötiges Cookie-Banner."
->
+<BasisLayout titel="Datenschutz" beschreibung={beschreibung}>
   <h1>Datenschutzerklärung</h1>
   <div class="hinweis-kasten">
     <p>

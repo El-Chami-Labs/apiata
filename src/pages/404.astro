@@ -1,11 +1,11 @@
 ---
 import BasisLayout from "../layouts/BasisLayout.astro";
+
+const beschreibung =
+  "Die angeforderte Seite existiert nicht. Kehren Sie zur APIATA-Startseite zurück.";
 ---
 
-<BasisLayout
-  titel="Seite nicht gefunden (404)"
-  beschreibung="Die angeforderte Seite existiert nicht. Kehren Sie zur APIATA-Startseite zurück."
->
+<BasisLayout titel="Seite nicht gefunden (404)" beschreibung={beschreibung}>
   <h1>Seite nicht gefunden (404)</h1>
   <p>
     Die aufgerufene Adresse existiert auf diesem Gerüst nicht oder wurde verschoben. Über den Link
