@@ -138,7 +138,7 @@
     },
     {
       "name": "typescript-eslint",
-      "version": "8.75.0",
+      "version": "8.74.0",
       "lizenz": "MIT",
       "groesse": "wird im CI geprüft",
       "bereich": "entwicklung",
