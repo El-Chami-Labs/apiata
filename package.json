@@ -30,7 +30,7 @@
     "hooks:einrichten": "git config core.hooksPath .githooks"
   },
   "dependencies": {
-    "astro": "7.4.7"
+    "astro": "7.5.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -39,7 +39,7 @@
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "22.20.5",
-    "eslint": "10.14.0",
+    "eslint": "10.17.0",
     "globals": "17.14.0",
     "jscpd": "5.4.3",
     "knip": "6.55.0",
@@ -47,7 +47,11 @@
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.0"
+  },
+  "overrides": {
+    "minimatch": "10.2.6",
+    "qs": "6.17.2"
   }
 }

@@ -9,7 +9,7 @@ Maßgebliche Maschinenliste: bau/fremdteile.json
 PRODUKT-ABHÄNGIGKEITEN
 --------------------------------------------------------------------------------
 
-1. astro (Version 7.4.7)
+1. astro (Version 7.5.1)
    Lizenz: MIT
    Zweck: Statischer Website-Generator für die APIATA-Webseite
    Hinweis: Copyright (c) Astro contributors (https://github.com/withastro/astro)
@@ -48,7 +48,7 @@ ENTWICKLUNGS- UND PRÜFWERKZEUGE
    Zweck: TypeScript-Typdefinitionen für Node.js 22
    Hinweis: Copyright (c) DefinitelyTyped contributors (https://github.com/DefinitelyTyped/DefinitelyTyped)
 
-8. eslint (Version 10.14.0)
+8. eslint (Version 10.17.0)
    Lizenz: MIT
    Zweck: Statische Code-Qualitätsprüfung mit 0 Warnungen
    Hinweis: Copyright OpenJS Foundation and other contributors (https://eslint.org)
@@ -88,7 +88,7 @@ ENTWICKLUNGS- UND PRÜFWERKZEUGE
     Zweck: Strenge statische Typprüfung (tsc --noEmit)
     Hinweis: Copyright (c) Microsoft Corporation (https://www.typescriptlang.org)
 
-16. typescript-eslint (Version 8.72.1)
+16. typescript-eslint (Version 8.75.0)
     Lizenz: MIT
     Zweck: TypeScript-Parser und -Regeln für ESLint 10
     Hinweis: Copyright (c) typescript-eslint contributors (https://typescript-eslint.io)

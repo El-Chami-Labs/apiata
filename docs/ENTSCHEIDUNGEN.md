@@ -27,9 +27,9 @@
 - **Datum:** 2026-12-14
 - **Status:** Beschlossen
 - **Entscheidung:** Festlegung des Prüf- und Bau-Werkzeugkastens mit exakt gepinnten Versionen (kein `^`, kein `~`) und ausschließlich permissiven Lizenzen (kein GPL/AGPL):
-  - Produkt: `astro` `7.4.7`
+  - Produkt: `astro` `7.5.1`
   - Format: `prettier` `3.10.1` + `prettier-plugin-astro` `1.1.2`
-  - Lint: `eslint` `10.14.0` (`@eslint/js` `10.0.1`, `typescript-eslint` `8.72.1`, `globals` `17.14.0`)
+  - Lint: `eslint` `10.17.0` (`@eslint/js` `10.0.1`, `typescript-eslint` `8.75.0`, `globals` `17.14.0`)
   - Typen: `typescript` `6.0.3` + `@astrojs/check` `0.9.12` + `@types/node` `22.20.5`
   - Tests & Kernwege: `vitest` `5.1.0`, `@playwright/test` `1.63.0`
   - Hygiene & Lücken: `knip` `6.55.0`, `jscpd` `5.4.3`, `npm audit`
