@@ -25,22 +25,27 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Node.js 22 einrichten
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Abhängigkeiten installieren
         run: |
+          set -o pipefail
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci 2>&1 | tee /tmp/npm-install.log
           else
-            npm install
-          fi
+            npm install 2>&1 | tee /tmp/npm-install.log
+          fi || {
+            ERR=$(tail -n 25 /tmp/npm-install.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=npm install fehlgeschlagen::$ERR"
+            exit 1
+          }
 
       - name: Gitleaks v8.30.1 installieren
         run: |
@@ -55,7 +60,15 @@ jobs:
       - name: Gate 1 ausführen (Format, Lint, Typen, Tests, Geheimnisse)
         env:
           CI: "true"
-        run: npm run pruef:schnell
+        run: |
+          set -o pipefail
+          npm run pruef:schnell 2>&1 | tee /tmp/gate1.log || {
+            ERR=$(tail -n 30 /tmp/gate1.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=Gate 1 fehlgeschlagen::$ERR"
+            exit 1
+          }
+          BELEG=$(grep 'BELEG VERSIEGELT' /tmp/gate1.log | tail -n 1 || true)
+          if [ -n "$BELEG" ]; then echo "::notice title=Gate 1 Beleg::$BELEG"; fi
 
       - name: Versiegelten Gate-1-Beleg über Stop-Hook prüfen
         run: node scripts/sperren/stop-gate1.mjs
@@ -67,12 +80,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Node.js 22 einrichten
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -90,11 +103,19 @@ jobs:
       - name: Gate 2 ausführen (Build, E2E, Audit, Knip, jscpd, Lizenzen, Sperrklinke, Stryker)
         env:
           CI: "true"
-        run: npm run pruef:gruendlich
+        run: |
+          set -o pipefail
+          npm run pruef:gruendlich 2>&1 | tee /tmp/gate2.log || {
+            ERR=$(tail -n 30 /tmp/gate2.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=Gate 2 fehlgeschlagen::$ERR"
+            exit 1
+          }
+          BELEG=$(grep 'BELEG VERSIEGELT' /tmp/gate2.log | tail -n 1 || true)
+          if [ -n "$BELEG" ]; then echo "::notice title=Gate 2 Beleg::$BELEG"; fi
 
       - name: Fehlerberichte hochladen
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gate2-berichte
           if-no-files-found: ignore
@@ -112,12 +133,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Node.js 22 einrichten
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -141,16 +162,25 @@ jobs:
         env:
           PREVIEW_URL: ${{ inputs.preview_url }}
         run: |
-          if [ -n "$PREVIEW_URL" ]; then
-            node scripts/gates/gate3.mjs --url "$PREVIEW_URL"
-          else
-            npm run build
-            node scripts/gates/gate3.mjs
-          fi
+          set -o pipefail
+          (
+            if [ -n "$PREVIEW_URL" ]; then
+              node scripts/gates/gate3.mjs --url "$PREVIEW_URL"
+            else
+              npm run build
+              node scripts/gates/gate3.mjs
+            fi
+          ) 2>&1 | tee /tmp/gate3.log || {
+            ERR=$(tail -n 30 /tmp/gate3.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=Gate 3 fehlgeschlagen::$ERR"
+            exit 1
+          }
+          BELEG=$(grep 'BELEG VERSIEGELT' /tmp/gate3.log | tail -n 1 || true)
+          if [ -n "$BELEG" ]; then echo "::notice title=Gate 3 Beleg::$BELEG"; fi
 
       - name: Lighthouse-Berichte und Gate-3-Beleg hochladen
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gate3-berichte
           if-no-files-found: ignore
